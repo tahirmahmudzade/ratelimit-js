@@ -5,7 +5,7 @@ import { RegionRatelimit } from "./single";
 describe("sliding window Redis response", () => {
   test.each([
     { name: "null remaining count", response: [null, 10] },
-    { name: "string remaining count", response: ["9", 10] },
+    { name: "non-integer string remaining count", response: ["9x", 10] },
     { name: "non-finite remaining count", response: [Infinity, 10] },
     { name: "null limit", response: [9, null] },
     { name: "missing value", response: [9] },
@@ -26,7 +26,7 @@ describe("sliding window Redis response", () => {
     });
 
     await expect(limiter.limit("test-user")).rejects.toThrow(
-      "Invalid sliding window response from Redis"
+      "Invalid Redis"
     );
   });
 
@@ -48,7 +48,7 @@ describe("sliding window Redis response", () => {
     });
 
     await expect(limiter.limit("test-user")).rejects.toThrow(
-      "Invalid sliding window response from Redis"
+      "Invalid Redis"
     );
 
     expect(evalsha).toHaveBeenCalledTimes(1);
@@ -77,7 +77,7 @@ describe("sliding window Redis response", () => {
     });
 
     await expect(limiter.limit("test-user")).rejects.toThrow(
-      "Invalid sliding window response from Redis"
+      "Invalid Redis"
     );
 
     expect(evalsha).toHaveBeenCalledTimes(1);
